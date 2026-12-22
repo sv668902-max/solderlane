@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Hardware{% endblock %}
+{% block content %}
+<section class="hero">
+<h1>Know what is inside your PC</h1>
+<p>Six parts do the heavy lifting. Here is what each one does and what to check before you buy it.</p>
+<a class="button" href="{{ url_for('shop') }}">Buy parts</a>
+</section>
+<dl>
+{% for p in parts %}
+<div><dt>{{ p.name }}</dt><dd>{{ p.job }}</dd><dd class="tip">{{ p.tip }}</dd></div>
+{% endfor %}
+</dl>
+{% endblock %}

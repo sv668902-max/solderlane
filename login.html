@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ "Create account" if register else "Log in" }}{% endblock %}
+{% block content %}
+<section class="auth">
+<h1>{{ "Create account" if register else "Log in" }}</h1>
+<form method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Username <input name="username" required autocomplete="username"></label>
+<label>Password <input name="password" type="password" required autocomplete="{{ 'new-password' if register else 'current-password' }}"></label>
+<button>{{ "Create account" if register else "Log in" }}</button>
+</form>
+{% if register %}<p>Have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+{% else %}<p>New here? <a href="{{ url_for('register') }}">Create account</a></p>{% endif %}
+</section>
+{% endblock %}
